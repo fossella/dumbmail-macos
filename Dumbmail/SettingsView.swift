@@ -361,9 +361,11 @@ struct AccountsSettingsView: View {
             if isChoosingNew {
                 // Add Account's choices, in place (Space or Return on one; Cancel to close).
                 VStack(alignment: .leading, spacing: 2) {
-                    GoogleSignInButton(id: "add.google") { isChoosingNew = false; startSignIn(.google, asNewAccount: true) }
-                        .disabled(!OAuthProvider.google.isConfigured)
-                        .padding(.vertical, 2)
+                    if OAuthProvider.google.isOffered {
+                        GoogleSignInButton(id: "add.google") { isChoosingNew = false; startSignIn(.google, asNewAccount: true) }
+                            .disabled(!OAuthProvider.google.isConfigured)
+                            .padding(.vertical, 2)
+                    }
                     RetroButton("Microsoft Account…", id: "add.microsoft") {
                         isChoosingNew = false
                         microsoftAddress = ""
@@ -382,9 +384,12 @@ struct AccountsSettingsView: View {
                     // A sign-in still waiting on the browser (its tab closed, say) is given up.
                     signInTask?.cancel()
                     isChoosingNew.toggle()
-                    if isChoosingNew { DispatchQueue.main.async { focus?.current = "add.google" } }
+                    let first = OAuthProvider.google.isOffered ? "add.google" : "add.microsoft"
+                    if isChoosingNew { DispatchQueue.main.async { focus?.current = first } }
                 }
-                .help("Add an account: sign in with Google or Microsoft, or set one up with a password")
+                .help(OAuthProvider.google.isOffered
+                      ? "Add an account: sign in with Google or Microsoft, or set one up with a password"
+                      : "Add an account: sign in with Microsoft, or set one up with a password")
                 RetroButton("Remove…", id: "account.remove") { isConfirmingRemoval = true }
                     .help(accounts.count > 1 ? "Remove the selected account" : "The last account can't be removed")
                     .disabled(accounts.count < 2)
@@ -491,7 +496,8 @@ struct AccountsSettingsView: View {
                         VStack(alignment: .leading, spacing: 6) {
                             RetroTextField(text: $password, prompt: "App password", isSecure: true)
                                 .frame(width: fieldWidth)
-                            if settings.imapHost == "imap.gmail.com", !isUnsetUp, OAuthProvider.google.isConfigured {
+                            if settings.imapHost == "imap.gmail.com", !isUnsetUp, OAuthProvider.google.isOffered,
+                               OAuthProvider.google.isConfigured {
                                 // Otherwise the button reads as if this account weren't signed in at all.
                                 Text("This account logs in with an app password. To stop using one, sign in with Google instead:")
                                     .font(.callout)
@@ -587,11 +593,13 @@ struct AccountsSettingsView: View {
         VStack(alignment: .leading, spacing: 8) {
             RetroHeading(Text("Set Up"))
             VStack(alignment: .leading, spacing: 4) {
-                GoogleSignInButton { startSignIn(.google) }
-                    .disabled(!OAuthProvider.google.isConfigured)
-                    .help(OAuthProvider.google.isConfigured
-                          ? "Sign in to Gmail in your browser; no app password needed"
-                          : "Not set up in this build yet (Config/Secrets.xcconfig)")
+                if OAuthProvider.google.isOffered {
+                    GoogleSignInButton { startSignIn(.google) }
+                        .disabled(!OAuthProvider.google.isConfigured)
+                        .help(OAuthProvider.google.isConfigured
+                              ? "Sign in to Gmail in your browser; no app password needed"
+                              : "Not set up in this build yet (Config/Secrets.xcconfig)")
+                }
                 RetroButton("Sign In with Microsoft…") { startSignIn(.microsoft) }
                     .disabled(!OAuthProvider.microsoft.isConfigured)
                     .help(OAuthProvider.microsoft.isConfigured
@@ -609,7 +617,9 @@ struct AccountsSettingsView: View {
             .disabled(signInTask != nil)
             Text(signInTask != nil
                  ? "Finish signing in in your browser. This waits up to five minutes."
-                 : "Gmail and Outlook: sign in with the buttons above. Gmail can also use an app password (needs 2-Step Verification, made at myaccount.google.com/apppasswords). Other providers: fill in the servers and password below.")
+                 : OAuthProvider.google.isOffered
+                 ? "Gmail and Outlook: sign in with the buttons above. Gmail can also use an app password (needs 2-Step Verification, made at myaccount.google.com/apppasswords). Other providers: fill in the servers and password below."
+                 : "Outlook: sign in with the button above. Gmail: use an app password (needs 2-Step Verification, made at myaccount.google.com/apppasswords). Other providers: fill in the servers and password below.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
