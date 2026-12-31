@@ -1,0 +1,291 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Check mail in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Check mail in ${applicationName}",
+              "Get new mail in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Consultar el correo en ${applicationName}",
+              "Recibir correo nuevo en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Relever le courrier dans ${applicationName}",
+              "Recevoir le nouveau courrier dans ${applicationName}"
+            ]
+          }
+        },
+        "de" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "E-Mails in ${applicationName} abrufen",
+              "Neue E-Mails in ${applicationName} holen"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "${applicationName}でメールを確認",
+              "${applicationName}で新着メールを受信"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Verificar o correio no ${applicationName}",
+              "Buscar correio novo no ${applicationName}"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Controlla la posta in ${applicationName}",
+              "Ricevi la nuova posta in ${applicationName}"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Haal post op in ${applicationName}",
+              "Controleer de post in ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "在${applicationName}中检查邮件",
+              "在${applicationName}中收取新邮件"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "${applicationName}에서 메일 확인",
+              "${applicationName}에서 새로운 메일 받기"
+            ]
+          }
+        }
+      }
+    },
+    "How much unread mail in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "How much unread mail in ${applicationName}",
+              "Unread count in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Cuánto correo sin leer hay en ${applicationName}",
+              "Correo sin leer en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Combien de courrier non lu dans ${applicationName}",
+              "Nombre de non lus dans ${applicationName}"
+            ]
+          }
+        },
+        "de" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Wie viele ungelesene E-Mails in ${applicationName}",
+              "Ungelesene E-Mails in ${applicationName}"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "${applicationName}の未開封メールはいくつ",
+              "${applicationName}の未開封数"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Quantos e-mails não lidos no ${applicationName}",
+              "Não lidas no ${applicationName}"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Quanta posta da leggere in ${applicationName}",
+              "Posta da leggere in ${applicationName}"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Hoeveel ongelezen post in ${applicationName}",
+              "Aantal ongelezen in ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "${applicationName}中有多少未读邮件",
+              "${applicationName}的未读数"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "${applicationName}에 읽지 않은 메일이 얼마나 있지",
+              "${applicationName} 읽지 않은 개수"
+            ]
+          }
+        }
+      }
+    },
+    "New message in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "New message in ${applicationName}",
+              "Write an email in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Mensaje nuevo en ${applicationName}",
+              "Escribir un correo en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Nouveau message dans ${applicationName}",
+              "Écrire un e-mail dans ${applicationName}"
+            ]
+          }
+        },
+        "de" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Neue E-Mail in ${applicationName}",
+              "In ${applicationName} eine E-Mail schreiben"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "${applicationName}で新規メッセージ",
+              "${applicationName}でメールを書く"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Nova mensagem no ${applicationName}",
+              "Escrever um e-mail no ${applicationName}"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Nuovo messaggio in ${applicationName}",
+              "Scrivi una mail in ${applicationName}"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Nieuw bericht in ${applicationName}",
+              "Schrijf een e-mail in ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "在${applicationName}中新建邮件",
+              "在${applicationName}中写邮件"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "${applicationName}에서 새로운 메시지",
+              "${applicationName}에서 이메일 쓰기"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

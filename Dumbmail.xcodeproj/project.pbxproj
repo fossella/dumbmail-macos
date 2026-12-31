@@ -1,0 +1,730 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D1A0C5E7B2F94A6E8C3D0F13 /* OAuthSecret.generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A0C5E7B2F94A6E8C3D0F12 /* OAuthSecret.generated.swift */; };
+		962C93473076F5CD00FF0ED9 /* IMAPCommands in Frameworks */ = {isa = PBXBuildFile; productRef = 962C93463076F5CD00FF0ED9 /* IMAPCommands */; };
+		962E65C2307C4C980095A91E /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 962E65C1307C4C980095A91E /* WidgetKit.framework */; };
+		962E65C4307C4C980095A91E /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 962E65C3307C4C980095A91E /* SwiftUI.framework */; };
+		962E65D1307C4C9A0095A91E /* DumbmailExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 962E65BF307C4C980095A91E /* DumbmailExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		96D1A0032F00000000000003 /* SQLCipher in Frameworks */ = {isa = PBXBuildFile; productRef = 96D1A0052F00000000000005 /* SQLCipher */; };
+		96D1A0062F00000000000006 /* DumbmailPGP in Frameworks */ = {isa = PBXBuildFile; productRef = 96D1A0082F00000000000008 /* DumbmailPGP */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		962E65CF307C4C9A0095A91E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 962C932F3076F4DC00FF0ED9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 962E65BE307C4C980095A91E;
+			remoteInfo = DumbmailExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		962E65D6307C4C9A0095A91E /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				962E65D1307C4C9A0095A91E /* DumbmailExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		D1A0C5E7B2F94A6E8C3D0F12 /* OAuthSecret.generated.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthSecret.generated.swift; sourceTree = DERIVED_FILE_DIR; };
+		962C93373076F4DC00FF0ED9 /* dumbmail.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = dumbmail.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		962E65BF307C4C980095A91E /* DumbmailExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DumbmailExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		962E65C1307C4C980095A91E /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		962E65C3307C4C980095A91E /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		96D1A0F12F000000000000F1 /* Dumbmail.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Dumbmail.xcconfig; sourceTree = "<group>"; };
+		96D1A0F32F000000000000F3 /* Dumbmail.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Dumbmail.storekit; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		962E65D2307C4C9A0095A91E /* Exceptions for "DumbmailWidgets" folder in "DumbmailExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 962E65BE307C4C980095A91E /* DumbmailExtension */;
+		};
+		96D1A0012F00000000000001 /* Exceptions for "Dumbmail" folder in "Dumbmail" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 962C93363076F4DC00FF0ED9 /* Dumbmail */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		962C93393076F4DC00FF0ED9 /* Dumbmail */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				96D1A0012F00000000000001 /* Exceptions for "Dumbmail" folder in "Dumbmail" target */,
+			);
+			path = Dumbmail;
+			sourceTree = "<group>";
+		};
+		962E65C5307C4C980095A91E /* DumbmailWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				962E65D2307C4C9A0095A91E /* Exceptions for "DumbmailWidgets" folder in "DumbmailExtension" target */,
+			);
+			path = DumbmailWidgets;
+			sourceTree = "<group>";
+		};
+		96D1A0022F00000000000002 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		962C93343076F4DC00FF0ED9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				962C93473076F5CD00FF0ED9 /* IMAPCommands in Frameworks */,
+				96D1A0032F00000000000003 /* SQLCipher in Frameworks */,
+				96D1A0062F00000000000006 /* DumbmailPGP in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		962E65BC307C4C980095A91E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				962E65C4307C4C980095A91E /* SwiftUI.framework in Frameworks */,
+				962E65C2307C4C980095A91E /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		962C932E3076F4DC00FF0ED9 = {
+			isa = PBXGroup;
+			children = (
+				962C93393076F4DC00FF0ED9 /* Dumbmail */,
+				962E65C5307C4C980095A91E /* DumbmailWidgets */,
+				96D1A0022F00000000000002 /* Shared */,
+				96D1A0F22F000000000000F2 /* Config */,
+				D1A0C5E7B2F94A6E8C3D0F12 /* OAuthSecret.generated.swift */,
+				962E65C0307C4C980095A91E /* Frameworks */,
+				962C93383076F4DC00FF0ED9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		962C93383076F4DC00FF0ED9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				962C93373076F4DC00FF0ED9 /* dumbmail.app */,
+				962E65BF307C4C980095A91E /* DumbmailExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		962E65C0307C4C980095A91E /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				962E65C1307C4C980095A91E /* WidgetKit.framework */,
+				962E65C3307C4C980095A91E /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		96D1A0F22F000000000000F2 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				96D1A0F12F000000000000F1 /* Dumbmail.xcconfig */,
+				96D1A0F32F000000000000F3 /* Dumbmail.storekit */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		962C93363076F4DC00FF0ED9 /* Dumbmail */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 962C93423076F4DF00FF0ED9 /* Build configuration list for PBXNativeTarget "Dumbmail" */;
+			buildPhases = (
+				D1A0C5E7B2F94A6E8C3D0F11 /* Generate OAuth Secret */,
+				962C93333076F4DC00FF0ED9 /* Sources */,
+				962C93343076F4DC00FF0ED9 /* Frameworks */,
+				962C93353076F4DC00FF0ED9 /* Resources */,
+				962E65D6307C4C9A0095A91E /* Embed Foundation Extensions */,
+				E8D08B56C00C2D257CC22D6F /* Strip Unreviewed Languages */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				962E65D0307C4C9A0095A91E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				962C93393076F4DC00FF0ED9 /* Dumbmail */,
+				96D1A0022F00000000000002 /* Shared */,
+			);
+			name = Dumbmail;
+			packageProductDependencies = (
+				962C93463076F5CD00FF0ED9 /* IMAPCommands */,
+				96D1A0052F00000000000005 /* SQLCipher */,
+				96D1A0082F00000000000008 /* DumbmailPGP */,
+			);
+			productName = dumbmail;
+			productReference = 962C93373076F4DC00FF0ED9 /* dumbmail.app */;
+			productType = "com.apple.product-type.application";
+		};
+		962E65BE307C4C980095A91E /* DumbmailExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 962E65D3307C4C9A0095A91E /* Build configuration list for PBXNativeTarget "DumbmailExtension" */;
+			buildPhases = (
+				962E65BB307C4C980095A91E /* Sources */,
+				962E65BC307C4C980095A91E /* Frameworks */,
+				962E65BD307C4C980095A91E /* Resources */,
+				BAC5F06251317DA477B3713D /* Strip Unreviewed Languages */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				962E65C5307C4C980095A91E /* DumbmailWidgets */,
+				96D1A0022F00000000000002 /* Shared */,
+			);
+			name = DumbmailExtension;
+			packageProductDependencies = (
+			);
+			productName = DumbmailExtension;
+			productReference = 962E65BF307C4C980095A91E /* DumbmailExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		962C932F3076F4DC00FF0ED9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2630;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					962C93363076F4DC00FF0ED9 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+					962E65BE307C4C980095A91E = {
+						CreatedOnToolsVersion = 26.3;
+					};
+				};
+			};
+			buildConfigurationList = 962C93323076F4DC00FF0ED9 /* Build configuration list for PBXProject "Dumbmail" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				de,
+				es,
+				fr,
+				it,
+				ja,
+				ko,
+				nl,
+				"pt-BR",
+				"zh-Hans",
+			);
+			mainGroup = 962C932E3076F4DC00FF0ED9;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				962C93453076F5CD00FF0ED9 /* XCLocalSwiftPackageReference "Vendor/swift-nio-imap" */,
+				96D1A0042F00000000000004 /* XCRemoteSwiftPackageReference "SQLCipher" */,
+				96D1A0072F00000000000007 /* XCLocalSwiftPackageReference "PGPKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 962C93383076F4DC00FF0ED9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				962C93363076F4DC00FF0ED9 /* Dumbmail */,
+				962E65BE307C4C980095A91E /* DumbmailExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		962C93353076F4DC00FF0ED9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		962E65BD307C4C980095A91E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		D1A0C5E7B2F94A6E8C3D0F11 /* Generate OAuth Secret */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Generate OAuth Secret";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/OAuthSecret.generated.swift",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Google's \"client secret\" goes into a generated Swift file, not Info.plist: macOS logs an\n# app's whole Info.plist when it launches. The value comes from Config/Secrets.xcconfig\n# (GOOGLE_CLIENT_SECRET), as before. The file is rewritten only when the value changes.\nset -e\nout=\"$SCRIPT_OUTPUT_FILE_0\"\nmkdir -p \"$(dirname \"$out\")\"\nvalue=$(printf '%s' \"${GOOGLE_CLIENT_SECRET:-}\" | sed -e 's/\\\\/\\\\\\\\/g' -e 's/\"/\\\\\"/g' -e 's/^ *//' -e 's/ *$//')\nprintf '// Generated from Config/Secrets.xcconfig by the \"Generate OAuth Secret\" build phase. Not in git.\\nnonisolated enum OAuthSecret {\\n    static let google = \"%s\"\\n}\\n' \"$value\" > \"$out.new\"\nif cmp -s \"$out.new\" \"$out\"; then rm \"$out.new\"; else mv \"$out.new\" \"$out\"; fi\n";
+		};
+		BAC5F06251317DA477B3713D /* Strip Unreviewed Languages */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Strip Unreviewed Languages";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/strip-unreviewed-languages.stamp",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Release builds ship only the languages listed here. Add a language once its\n# translations have been reviewed (see Localization/). Debug builds keep them all.\nSHIP_LANGUAGES=\"en Base\"\n\nmkdir -p \"$DERIVED_FILE_DIR\"\ntouch \"$DERIVED_FILE_DIR/strip-unreviewed-languages.stamp\"\n[ \"$CONFIGURATION\" = Release ] || exit 0\ncd \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\" || exit 0\nfor dir in *.lproj; do\n  [ -d \"$dir\" ] || continue\n  case \" $SHIP_LANGUAGES \" in\n    *\" ${dir%.lproj} \"*) ;;\n    *) rm -rf \"$dir\" ;;\n  esac\ndone\n";
+		};
+		E8D08B56C00C2D257CC22D6F /* Strip Unreviewed Languages */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Strip Unreviewed Languages";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/strip-unreviewed-languages.stamp",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Release builds ship only the languages listed here. Add a language once its\n# translations have been reviewed (see Localization/). Debug builds keep them all.\nSHIP_LANGUAGES=\"en Base\"\n\nmkdir -p \"$DERIVED_FILE_DIR\"\ntouch \"$DERIVED_FILE_DIR/strip-unreviewed-languages.stamp\"\n[ \"$CONFIGURATION\" = Release ] || exit 0\ncd \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\" || exit 0\nfor dir in *.lproj; do\n  [ -d \"$dir\" ] || continue\n  case \" $SHIP_LANGUAGES \" in\n    *\" ${dir%.lproj} \"*) ;;\n    *) rm -rf \"$dir\" ;;\n  esac\ndone\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		962C93333076F4DC00FF0ED9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D1A0C5E7B2F94A6E8C3D0F13 /* OAuthSecret.generated.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		962E65BB307C4C980095A91E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		962E65D0307C4C9A0095A91E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 962E65BE307C4C980095A91E /* DumbmailExtension */;
+			targetProxy = 962E65CF307C4C9A0095A91E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		962C93403076F4DF00FF0ED9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.8;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		962C93413076F4DF00FF0ED9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.8;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		962C93433076F4DF00FF0ED9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 96D1A0F12F000000000000F1 /* Dumbmail.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Dumbmail/dumbmail.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = KA7CST4UR4;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = YES;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Dumbmail/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = dumbmail;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSContactsUsageDescription = "dumbmail suggests addresses from Contacts as you write.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.dumbmail;
+				PRODUCT_MODULE_NAME = Dumbmail;
+				PRODUCT_NAME = dumbmail;
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		962C93443076F4DF00FF0ED9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 96D1A0F12F000000000000F1 /* Dumbmail.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Dumbmail/dumbmail.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = KA7CST4UR4;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = YES;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Dumbmail/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = dumbmail;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSContactsUsageDescription = "dumbmail suggests addresses from Contacts as you write.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.dumbmail;
+				PRODUCT_MODULE_NAME = Dumbmail;
+				PRODUCT_NAME = dumbmail;
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		962E65D4307C4C9A0095A91E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = DumbmailWidgets/DumbmailWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = KA7CST4UR4;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DumbmailWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = dumbmail;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.8;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.dumbmail.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		962E65D5307C4C9A0095A91E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = DumbmailWidgets/DumbmailWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = KA7CST4UR4;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DumbmailWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = dumbmail;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.8;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.dumbmail.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		962C93323076F4DC00FF0ED9 /* Build configuration list for PBXProject "Dumbmail" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				962C93403076F4DF00FF0ED9 /* Debug */,
+				962C93413076F4DF00FF0ED9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		962C93423076F4DF00FF0ED9 /* Build configuration list for PBXNativeTarget "Dumbmail" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				962C93433076F4DF00FF0ED9 /* Debug */,
+				962C93443076F4DF00FF0ED9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		962E65D3307C4C9A0095A91E /* Build configuration list for PBXNativeTarget "DumbmailExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				962E65D4307C4C9A0095A91E /* Debug */,
+				962E65D5307C4C9A0095A91E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		962C93453076F5CD00FF0ED9 /* XCLocalSwiftPackageReference "Vendor/swift-nio-imap" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Vendor/swift-nio-imap";
+		};
+		96D1A0072F00000000000007 /* XCLocalSwiftPackageReference "PGPKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = PGPKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		96D1A0042F00000000000004 /* XCRemoteSwiftPackageReference "SQLCipher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sqlcipher/SQLCipher.swift";
+			requirement = {
+				kind = exactVersion;
+				version = 4.22.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		962C93463076F5CD00FF0ED9 /* IMAPCommands */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 962C93453076F5CD00FF0ED9 /* XCLocalSwiftPackageReference "Vendor/swift-nio-imap" */;
+			productName = IMAPCommands;
+		};
+		96D1A0052F00000000000005 /* SQLCipher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 96D1A0042F00000000000004 /* XCRemoteSwiftPackageReference "SQLCipher" */;
+			productName = SQLCipher;
+		};
+		96D1A0082F00000000000008 /* DumbmailPGP */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 96D1A0072F00000000000007 /* XCLocalSwiftPackageReference "PGPKit" */;
+			productName = DumbmailPGP;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 962C932F3076F4DC00FF0ED9 /* Project object */;
+}

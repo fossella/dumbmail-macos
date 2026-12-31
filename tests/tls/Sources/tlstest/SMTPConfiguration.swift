@@ -1,0 +1,1 @@
+../../../../Dumbmail/SMTPConfiguration.swift

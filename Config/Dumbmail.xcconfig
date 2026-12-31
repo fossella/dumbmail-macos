@@ -1,0 +1,5 @@
+// Build settings for the dumbmail app target.
+// The sign-in registrations live in Secrets.xcconfig, which git ignores; copy
+// Secrets.example.xcconfig to Secrets.xcconfig and fill it in. Without it the app
+// still builds, and the sign-in buttons say they aren't set up yet.
+#include? "Secrets.xcconfig"

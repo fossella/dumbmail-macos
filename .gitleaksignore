@@ -1,0 +1,6 @@
+# Test fixtures, not secrets. Fingerprints are file:rule:line, with no commit, so they hold for
+# `gitleaks dir` and `gitleaks git` alike; update the line number if a fixture moves.
+# A throwaway self-signed certificate and key for "localhost", in the tests of a patch to swift-nio-imap
+Vendor/upstream-pr/0001-Make-IMAPConnection-s-TLS-settings-configurable.patch:private-key:355
+# Placeholder text ("abc", "def") in PGP armor lines, testing how backups split armored blocks
+tests/backup/main.swift:private-key:122

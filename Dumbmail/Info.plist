@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>DMGoogleClientID</key>
+	<string>$(GOOGLE_CLIENT_ID)</string>
+	<key>DMMicrosoftClientID</key>
+	<string>$(MICROSOFT_CLIENT_ID)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>app.dumbmail</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>dumbmail</string>
+			</array>
+		</dict>
+	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<true/>
+</dict>
+</plist>

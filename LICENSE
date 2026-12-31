@@ -1,0 +1,31 @@
+Copyright © 2026 Clockwork Systems LLC. All rights reserved.
+
+This source code is published so that people can see how dumbmail works and
+check its security and privacy claims. It is not open source.
+
+You may read this source code, and you may build and run it only to review,
+audit, or test its security and privacy. Nothing else is permitted.
+
+In particular, without written permission from Clockwork Systems LLC you may not:
+
+  - distribute this source code or any build of it, modified or not;
+  - use a build of it for anything other than reviewing, auditing, or testing it;
+  - sell, sublicense, or offer it as a service;
+  - publish or distribute works based on it.
+
+Reporting a vulnerability you find doesn't need permission: see SECURITY.md.
+
+No patent or trademark rights are granted. "dumbmail" and its logos are
+trademarks of Clockwork Systems LLC.
+
+THE SOURCE CODE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL CLOCKWORK SYSTEMS LLC BE LIABLE FOR ANY CLAIM,
+DAMAGES, OR OTHER LIABILITY ARISING FROM THE SOURCE CODE OR ITS USE.
+
+Third-party components keep their own licenses, which this notice does not
+change. They include:
+
+  - Vendor/swift-nio-imap: Apache License 2.0 (see its LICENSE.txt and NOTICE.txt)
+  - Dumbmail/Fonts (IBM Plex): SIL Open Font License 1.1 (see OFL-IBM-Plex.txt)
+  - ProtonMail gopenpgp and go-crypto, Cloudflare CIRCL, and the Go x/ libraries,
+    used by PGP/: their own licenses (BSD-3-Clause and MIT; see PGP/go.mod)

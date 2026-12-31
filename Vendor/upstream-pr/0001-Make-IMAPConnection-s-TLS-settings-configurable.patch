@@ -1,0 +1,364 @@
+From 58c64c0633c59f9429eda08387d5458ba343c43b Mon Sep 17 00:00:00 2001
+From: Jason Fossella <6875820+fossella@users.noreply.github.com>
+Date: Fri, 6 Nov 2026 13:26:49 -0600
+Subject: [PATCH 1/2] Make IMAPConnection's TLS settings configurable
+
+Motivation:
+
+IMAPConnection always connects with `TLSConfiguration.clientDefault`.
+That accepts TLS 1.0 and 1.1, which RFC 8996 deprecates and RFC 9325
+says clients must not negotiate, and it trusts only the platform's
+roots. A client has no way to require TLS 1.2, to trust a private CA
+(common for self-hosted mail servers), or to present a client
+certificate.
+
+Modifications:
+
+- Add `tlsConfiguration: TLSConfiguration` to
+  `IMAPConnection.Configuration`, used when `useTLS` is true. Both public
+  initializers take it as a defaulted parameter
+  (`.makeClientConfiguration()`, the same settings as `.clientDefault`),
+  so existing callers are unchanged.
+- `TLSConfiguration` isn't `Equatable`, so `Configuration`'s `==` is now
+  written out, comparing it with `bestEffortEquals(_:)`.
+- Tests: a loopback server that can speak TLS; connecting with a custom
+  trust root, certificate verification on by default, a server limited
+  to TLS 1.1 accepted by default and refused with `minimumTLSVersion =
+  .tlsv12`, and equality.
+- Document the option in Getting Started.
+
+Result:
+
+Clients can choose their TLS settings. The default behavior is unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ Package.swift                                 |   1 +
+ Sources/IMAPCommands/Configuration.swift      |  27 +++-
+ .../IMAPCommands.docc/GettingStarted.md       |  17 +++
+ Sources/IMAPCommands/IMAPConnection.swift     |   2 +-
+ .../ConnectionTestSupport.swift               |  12 +-
+ .../TLSConfigurationTests.swift               | 139 ++++++++++++++++++
+ 6 files changed, 194 insertions(+), 4 deletions(-)
+ create mode 100644 Tests/IMAPCommandsTests/TLSConfigurationTests.swift
+
+diff --git a/Package.swift b/Package.swift
+index 57e7e36..35b11a3 100644
+--- a/Package.swift
++++ b/Package.swift
+@@ -101,6 +101,7 @@ let package = Package(
+                 .target(name: "IMAPCommands"),
+                 .target(name: "NIOIMAP"),
+                 .product(name: "Logging", package: "swift-log"),
++                .product(name: "NIOSSL", package: "swift-nio-ssl"),
+             ],
+             swiftSettings: [
+                 .enableUpcomingFeature("NonisolatedNonsendingByDefault")
+diff --git a/Sources/IMAPCommands/Configuration.swift b/Sources/IMAPCommands/Configuration.swift
+index bbc6b0b..763cae2 100644
+--- a/Sources/IMAPCommands/Configuration.swift
++++ b/Sources/IMAPCommands/Configuration.swift
+@@ -18,10 +18,11 @@ import FoundationEssentials
+ import Foundation
+ #endif
+ import NIOIMAP
++import NIOSSL
+ 
+ extension IMAPConnection {
+     /// Configuration for an IMAP server connection.
+-    public struct Configuration: Equatable, Sendable {
++    public struct Configuration: Sendable {
+         /// The server endpoint to connect to.
+         public var endpoint: Endpoint
+ 
+@@ -34,6 +35,15 @@ extension IMAPConnection {
+         /// Whether to use TLS for the connection.
+         public var useTLS: Bool
+ 
++        /// The TLS settings for the connection, used when ``useTLS`` is `true`.
++        ///
++        /// Defaults to `TLSConfiguration.makeClientConfiguration()`: the platform's trust roots,
++        /// full certificate verification, and any TLS version from 1.0 up. Set
++        /// `minimumTLSVersion` to refuse older versions (RFC 8996 deprecates TLS 1.0 and 1.1),
++        /// `trustRoots` for a server whose certificate a private CA issued, or a client
++        /// certificate.
++        public var tlsConfiguration: TLSConfiguration
++
+         /// Controls connection-level debug logging.
+         public enum Logging: Hashable, Sendable {
+             /// Does not trace channel events.
+@@ -57,25 +67,40 @@ extension IMAPConnection {
+         public init(
+             endpoint: Endpoint,
+             useTLS: Bool,
++            tlsConfiguration: TLSConfiguration = .makeClientConfiguration(),
+             logging: Logging
+         ) {
+             self.endpoint = endpoint
+             self.useTLS = useTLS
++            self.tlsConfiguration = tlsConfiguration
+             self.logging = logging
+         }
+     }
+ }
+ 
++extension IMAPConnection.Configuration: Equatable {
++    /// `TLSConfiguration` isn't `Equatable`; its settings are compared with
++    /// `TLSConfiguration.bestEffortEquals(_:)`.
++    public static func == (lhs: Self, rhs: Self) -> Bool {
++        lhs.endpoint == rhs.endpoint
++            && lhs.useTLS == rhs.useTLS
++            && lhs.logging == rhs.logging
++            && lhs.tlsConfiguration.bestEffortEquals(rhs.tlsConfiguration)
++    }
++}
++
+ extension IMAPConnection.Configuration {
+     public init(
+         hostname: String,
+         port: UInt16,
+         useTLS: Bool,
++        tlsConfiguration: TLSConfiguration = .makeClientConfiguration(),
+         logging: Logging
+     ) {
+         self.init(
+             endpoint: .hostname(hostname, port: port),
+             useTLS: useTLS,
++            tlsConfiguration: tlsConfiguration,
+             logging: logging
+         )
+     }
+diff --git a/Sources/IMAPCommands/IMAPCommands.docc/GettingStarted.md b/Sources/IMAPCommands/IMAPCommands.docc/GettingStarted.md
+index de178c2..2d7172b 100644
+--- a/Sources/IMAPCommands/IMAPCommands.docc/GettingStarted.md
++++ b/Sources/IMAPCommands/IMAPCommands.docc/GettingStarted.md
+@@ -21,6 +21,23 @@ let configuration = IMAPConnection.Configuration(
+ )
+ ```
+ 
++With `useTLS`, the connection uses ``IMAPConnection/Configuration/tlsConfiguration``: by default the platform's trust roots, full certificate verification, and any TLS version from 1.0 up. Pass your own to change that, for example to refuse TLS 1.0 and 1.1 (deprecated by RFC 8996) or to trust a private certificate authority:
++
++```swift
++import NIOSSL
++
++var tls = TLSConfiguration.makeClientConfiguration()
++tls.minimumTLSVersion = .tlsv12
++
++let configuration = IMAPConnection.Configuration(
++    hostname: "mail.example.com",
++    port: 993,
++    useTLS: true,
++    tlsConfiguration: tls,
++    logging: .noLogging
++)
++```
++
+ ### Opening a connection and sending commands
+ 
+ ``IMAPConnection/withConnection(configuration:_:)`` hands you the server ``IMAPConnection/Greeting`` and a connection. Send a command with ``IMAPConnection/send(_:_:)``: the closure receives the command’s ``IMAPConnection/Tag`` and a stream of the `Response` values the server produces while the command runs, up to and including its final `TaggedResponse`.
+diff --git a/Sources/IMAPCommands/IMAPConnection.swift b/Sources/IMAPCommands/IMAPConnection.swift
+index afbbc71..f3f7a8c 100644
+--- a/Sources/IMAPCommands/IMAPConnection.swift
++++ b/Sources/IMAPCommands/IMAPConnection.swift
+@@ -513,7 +513,7 @@ extension IMAPConnection {
+                 if configuration.useTLS {
+                     handlers.append(
+                         try NIOSSLClientHandler(
+-                            context: NIOSSLContext(configuration: .clientDefault),
++                            context: NIOSSLContext(configuration: configuration.tlsConfiguration),
+                             serverHostname: configuration.endpoint.hostname
+                         )
+                     )
+diff --git a/Tests/IMAPCommandsTests/ConnectionTestSupport.swift b/Tests/IMAPCommandsTests/ConnectionTestSupport.swift
+index c91ad70..6579e0c 100644
+--- a/Tests/IMAPCommandsTests/ConnectionTestSupport.swift
++++ b/Tests/IMAPCommandsTests/ConnectionTestSupport.swift
+@@ -15,6 +15,7 @@
+ import Logging
+ import NIO
+ import NIOIMAP
++import NIOSSL
+ import Synchronization
+ 
+ // MARK: - Shared state
+@@ -151,8 +152,10 @@ final class LoopbackServer {
+     /// Starts a server that sends an IMAP greeting on connect and then stays open,
+     /// ignoring anything the client sends and never replying. The connection only
+     /// closes when the client closes it.
+-    static func greetThenStayOpen() async throws -> LoopbackServer {
+-        try await start { GreetAndStayOpenHandler() }
++    ///
++    /// With `tls`, the server speaks TLS with those settings before the greeting.
++    static func greetThenStayOpen(tls: TLSConfiguration? = nil) async throws -> LoopbackServer {
++        try await start(tls: tls) { GreetAndStayOpenHandler() }
+     }
+ 
+     /// Starts a server that sends an IMAP greeting on connect, then answers each line the
+@@ -172,14 +175,19 @@ final class LoopbackServer {
+     }
+ 
+     private static func start(
++        tls: TLSConfiguration? = nil,
+         _ makeHandler: @escaping @Sendable () -> any ChannelInboundHandler
+     ) async throws -> LoopbackServer {
++        let sslContext = try tls.map { try NIOSSLContext(configuration: $0) }
+         let group = MultiThreadedEventLoopGroup(numberOfThreads: 1)
+         let channel = try await ServerBootstrap(group: group)
+             .serverChannelOption(ChannelOptions.backlog, value: 16)
+             .serverChannelOption(ChannelOptions.socketOption(.so_reuseaddr), value: 1)
+             .childChannelInitializer { channel in
+                 channel.eventLoop.makeCompletedFuture {
++                    if let sslContext {
++                        try channel.pipeline.syncOperations.addHandler(NIOSSLServerHandler(context: sslContext))
++                    }
+                     try channel.pipeline.syncOperations.addHandler(makeHandler())
+                 }
+             }
+diff --git a/Tests/IMAPCommandsTests/TLSConfigurationTests.swift b/Tests/IMAPCommandsTests/TLSConfigurationTests.swift
+new file mode 100644
+index 0000000..c84f16d
+--- /dev/null
++++ b/Tests/IMAPCommandsTests/TLSConfigurationTests.swift
+@@ -0,0 +1,139 @@
++//===----------------------------------------------------------------------===//
++//
++// This source file is part of the SwiftNIO open source project
++//
++// Copyright (c) 2026 Apple Inc. and the SwiftNIO project authors
++// Licensed under Apache License v2.0
++//
++// See LICENSE.txt for license information
++// See CONTRIBUTORS.txt for the list of SwiftNIO project authors
++//
++// SPDX-License-Identifier: Apache-2.0
++//
++//===----------------------------------------------------------------------===//
++
++@testable import IMAPCommands
++import NIOSSL
++import Testing
++
++/// `IMAPConnection.Configuration.tlsConfiguration`, against a loopback server speaking TLS
++/// with a self-signed certificate for `localhost`.
++private enum TLSConfigurationTests {
++    @Test(.timeLimit(.minutes(1)))
++    static func trustsACustomRoot() async throws {
++        let server = try await LoopbackServer.greetThenStayOpen(tls: try serverTLS())
++        defer { server.shutdown() }
++
++        let greeting = try await IMAPConnection.withConnection(
++            configuration: clientConfiguration(port: server.port, tls: try clientTLS())
++        ) { greeting, _ in greeting }
++        #expect("\(greeting)".contains("Loopback test server ready"))
++    }
++
++    @Test(.timeLimit(.minutes(1)))
++    static func verifiesCertificatesByDefault() async throws {
++        let server = try await LoopbackServer.greetThenStayOpen(tls: try serverTLS())
++        defer { server.shutdown() }
++
++        await #expect(throws: (any Error).self) {
++            try await IMAPConnection.withConnection(
++                configuration: clientConfiguration(port: server.port, tls: .makeClientConfiguration())
++            ) { _, _ in }
++        }
++    }
++
++    /// A server that offers nothing newer than TLS 1.1 is accepted by default, and refused once
++    /// the minimum is TLS 1.2.
++    @Test(.timeLimit(.minutes(1)))
++    static func minimumTLSVersionRefusesAnOlderServer() async throws {
++        var old = try serverTLS()
++        old.minimumTLSVersion = .tlsv1
++        old.maximumTLSVersion = .tlsv11
++        let server = try await LoopbackServer.greetThenStayOpen(tls: old)
++        defer { server.shutdown() }
++
++        _ = try await IMAPConnection.withConnection(
++            configuration: clientConfiguration(port: server.port, tls: try clientTLS())
++        ) { greeting, _ in greeting }
++
++        var modern = try clientTLS()
++        modern.minimumTLSVersion = .tlsv12
++        await #expect(throws: (any Error).self) {
++            try await IMAPConnection.withConnection(
++                configuration: clientConfiguration(port: server.port, tls: modern)
++            ) { _, _ in }
++        }
++    }
++
++    @Test
++    static func equality() throws {
++        let plain = IMAPConnection.Configuration(
++            hostname: "mail.example.com",
++            port: 993,
++            useTLS: true,
++            logging: .noLogging
++        )
++        #expect(
++            plain
++                == IMAPConnection.Configuration(
++                    hostname: "mail.example.com",
++                    port: 993,
++                    useTLS: true,
++                    tlsConfiguration: .makeClientConfiguration(),
++                    logging: .noLogging
++                )
++        )
++
++        var stricter = plain
++        stricter.tlsConfiguration.minimumTLSVersion = .tlsv12
++        #expect(plain != stricter)
++    }
++
++    // MARK: -
++
++    private static func clientConfiguration(port: UInt16, tls: TLSConfiguration) -> IMAPConnection.Configuration {
++        IMAPConnection.Configuration(
++            hostname: "localhost",
++            port: port,
++            useTLS: true,
++            tlsConfiguration: tls,
++            logging: .noLogging
++        )
++    }
++
++    private static func serverTLS() throws -> TLSConfiguration {
++        TLSConfiguration.makeServerConfiguration(
++            certificateChain: [.certificate(try NIOSSLCertificate(bytes: Array(certificatePEM.utf8), format: .pem))],
++            privateKey: .privateKey(try NIOSSLPrivateKey(bytes: Array(privateKeyPEM.utf8), format: .pem))
++        )
++    }
++
++    /// Trusts the test certificate, and nothing else.
++    private static func clientTLS() throws -> TLSConfiguration {
++        var tls = TLSConfiguration.makeClientConfiguration()
++        tls.trustRoots = .certificates([try NIOSSLCertificate(bytes: Array(certificatePEM.utf8), format: .pem)])
++        return tls
++    }
++
++    /// Self-signed, P-256, for `localhost`, valid until 2126. Test use only.
++    private static let certificatePEM = """
++        -----BEGIN CERTIFICATE-----
++        MIIBdTCCARqgAwIBAgIUcIA5dmLbYJWmZbmzh4u1h4hnY98wCgYIKoZIzj0EAwIw
++        FDESMBAGA1UEAwwJbG9jYWxob3N0MCAXDTI2MTEwNjE5MjMzOVoYDzIxMjYxMDEz
++        MTkyMzM5WjAUMRIwEAYDVQQDDAlsb2NhbGhvc3QwWTATBgcqhkjOPQIBBggqhkjO
++        PQMBBwNCAARPzJH9mgvX9z9f0S6ubxP6J6bfQDbuRXbLyuGthmbbcqtQsMoCq8VQ
++        mZBPsDQFGU3csAeg7VJkcVoSsfqjRDBCo0gwRjAdBgNVHQ4EFgQUS4AOxTfSw6sr
++        BmUTRKpqyCWPtTEwFAYDVR0RBA0wC4IJbG9jYWxob3N0MA8GA1UdEwEB/wQFMAMB
++        Af8wCgYIKoZIzj0EAwIDSQAwRgIhAJ9wBi6GOFU1Strn8ZJtlBi4Pyw7D5fEa+Se
++        y3JP3pIZAiEAx5d5RHxMPvud1hcvxxsXobFAsUqsjc8PbBdXp78ueFo=
++        -----END CERTIFICATE-----
++        """
++
++    private static let privateKeyPEM = """
++        -----BEGIN PRIVATE KEY-----
++        MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg6GFO3Nt9UFm1j9gY
++        T1bj1g0aNayonI7r65SjwUfDtxOhRANCAARPzJH9mgvX9z9f0S6ubxP6J6bfQDbu
++        RXbLyuGthmbbcqtQsMoCq8VQmZBPsDQFGU3csAeg7VJkcVoSsfqjRDBC
++        -----END PRIVATE KEY-----
++        """
++}
+-- 
+2.54.0 (Apple Git-157)
+
