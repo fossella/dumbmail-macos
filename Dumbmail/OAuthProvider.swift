@@ -42,6 +42,17 @@ nonisolated enum OAuthProvider: String, Codable, Sendable, CaseIterable {
     /// Whether its client ID has been filled in (OAuthClients.swift).
     var isConfigured: Bool { !clientID.trimmingCharacters(in: .whitespaces).isEmpty }
 
+    /// Whether Settings offers its sign-in for setting up an account. Google's is hidden until
+    /// Google approves the app's verification (the restricted Gmail scope); accounts already
+    /// signed in with Google keep working and can still sign in again. To bring it back,
+    /// return true for `.google`.
+    var isOffered: Bool {
+        switch self {
+        case .google: return false
+        case .microsoft: return true
+        }
+    }
+
     var authorizeURL: URL {
         switch self {
         case .google: return URL(string: "https://accounts.google.com/o/oauth2/v2/auth")!

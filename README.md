@@ -61,6 +61,10 @@ app still builds; the sign-in buttons just say they aren't set up.
 
 **Google** ([console.cloud.google.com](https://console.cloud.google.com)):
 
+> Sign in with Google is hidden in Settings until Google approves the app's verification. To
+> bring it back, have `OAuthProvider.isOffered` (`Dumbmail/OAuthProvider.swift`) return true
+> for `.google`.
+
 1. Create a project.
 2. APIs & Services → Library → enable the **Gmail API** and the **People API**.
 3. Google Auth Platform: app name, support email; Audience **External**, publishing status
